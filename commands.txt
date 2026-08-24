@@ -1,0 +1,80 @@
+==================================================
+1. GIT CONFIGURATION & SETUP
+==================================================
+git config --global user.name "Aapka Naam"       # Global user name set karne ke liye
+git config --global user.email "email@domain.com"# Global email set karne ke liye
+git config --list                                 # Sabhi configurations check karne ke liye
+
+==================================================
+2. REPOSITORY INITIALIZATION & CLONING
+==================================================
+git init                                          # Naya local Git repository banane ke liye
+git clone <repo-url>                              # Existing repository download karne ke liye
+
+==================================================
+3. CHANGES TRACKING & COMMITTING
+==================================================
+git status                                        # Files ka status dekhne ke liye
+git add <filename>                                # Specific file ko staging area me bhejne ke liye
+git add .                                         # Sabhi changed/new files ko stage karne ke liye
+git commit -m "Commit message"                    # Staged changes ko save karne ke liye
+git commit -am "Commit message"                   # Tracked files ko direct add + commit karne ke liye
+git diff                                          # Unstaged changes ko dekhne ke liye
+
+==================================================
+4. BRANCHING & MERGING
+==================================================
+git branch                                        # Local branches dekhne ke liye
+git branch <branch-name>                          # Nayi branch banane ke liye
+git checkout <branch-name>                        # Branch switch karne ke liye
+git switch <branch-name>                          # Branch switch karne ka naya tareeka
+git checkout -b <branch-name>                     # Nayi branch banakar switch karne ke liye
+git switch -c <branch-name>                       # Nayi branch banakar switch karne ka naya tareeka
+git merge <branch-name>                           # Branch ko current branch me merge karne ke liye
+git branch -d <branch-name>                       # Local branch delete karne ke liye
+
+==================================================
+5. HISTORY & UNDOING CHANGES
+==================================================
+git log --oneline                                 # Clean history dekhne ke liye
+git restore <filename>                            # Unstaged changes discard karne ke liye
+git reset HEAD <filename>                         # File ko unstage karne ke liye
+git reset --soft HEAD~1                           # Last commit undo karne ke liye (changes staged rehte hain)
+git reset --hard HEAD~1                           # Last commit aur changes completely delete karne ke liye
+git revert <commit-id>                            # Purane commit ko safe tarike se undo karne ke liye
+
+==================================================
+6. CONNECTING TO REMOTE GITHUB
+==================================================
+git remote add origin <repo-url>                  # Local repo ko GitHub se link karne ke liye
+git remote -v                                     # Connected remote URLs dekhne ke liye
+git push -u origin <branch-name>                  # First time local changes push karne ke liye
+git push                                          # Changes remote repo me push karne ke liye
+git fetch                                         # Remote changes download karne ke liye (without merge)
+git pull                                          # Remote changes fetch karke auto-merge karne ke liye
+
+==================================================
+7. GITHUB CLI (gh) COMMANDS
+==================================================
+# Authentication
+gh auth login                                     # GitHub account login karne ke liye
+gh auth status                                    # Authentication status check karne ke liye
+
+# Repositories
+gh repo create <repo-name> --public               # Terminal se public repo banane ke liye
+gh repo clone <owner>/<repo>                      # Short name se repo clone karne ke liye
+gh repo view --web                                # Browser me current repo open karne ke liye
+
+# Pull Requests (PR)
+gh pr create --title "Title" --body "Description" # Naya PR create karne ke liye
+gh pr list                                        # Open PRs ki list dekhne ke liye
+gh pr checkout <pr-number>                        # PR branch ko local machine me lane ke liye
+gh pr merge <pr-number>                           # PR merge karne ke liye
+gh pr view --web                                  # Browser me PR open karne ke liye
+
+# Issues & Releases
+gh issue create --title "Title" --body "Details"  # Naya issue create karne ke liye
+gh issue list                                     # Repository ke open issues dekhne ke liye
+gh issue view <issue-number>                      # Specific issue ki detail dekhne ke liye
+gh gist create <filename>                         # Code snippet (Gist) share karne ke liye
+gh release create <tag-name>                      # Naya GitHub release publish karne ke liye
