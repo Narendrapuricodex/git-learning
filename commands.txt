@@ -78,3 +78,9 @@ gh issue list                                     # Repository ke open issues de
 gh issue view <issue-number>                      # Specific issue ki detail dekhne ke liye
 gh gist create <filename>                         # Code snippet (Gist) share karne ke liye
 gh release create <tag-name>                      # Naya GitHub release publish karne ke liye
+
+
+
+
+cli all in one command: 
+gh repo create git-learning --public --source=. --remote=origin --push
